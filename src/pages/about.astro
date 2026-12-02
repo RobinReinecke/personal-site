@@ -10,8 +10,9 @@ const experience = [
     org: 'E.ON Digital Technology',
     period: 'Apr 2025 - Present',
     points: [
-      'Lead engineer on an internal payment platform that handles requests across several markets.',
-      'Set the engineering standards for an expertise group, so the product teams around us can ship secure software without relearning the same lessons each time.',
+      'Lead engineer and architecture owner for a platform running across several markets in Europe. It handles payments, so the main design goal is that nothing about it is surprising.',
+      'Keep pushing the system toward a simpler and more maintainable architecture.',
+      'Day to day: TypeScript, Kotlin, Azure, Kubernetes, Terraform.',
     ],
   },
   {
@@ -19,8 +20,9 @@ const experience = [
     org: 'Volkswagen Financial Services',
     period: 'Nov 2023 - Mar 2025',
     points: [
-      'Built and ran cloud services that brought AI into core business processes.',
-      'Built the data pipelines, backend services, and the interfaces on top of them.',
+      'Worked in the Data, Analytics & AI unit, building and running the cloud services that brought AI into core business processes.',
+      'Built the data pipelines and backend services those AI features depend on, in Python and Java on AWS.',
+      'Wrote the interfaces on top, so the services were actually usable by the people they were for.',
     ],
   },
   {
@@ -28,7 +30,7 @@ const experience = [
     org: 'Volkswagen Financial Services',
     period: 'Oct 2021 - Oct 2023',
     points: [
-      'Led the migration of a large, legacy web application to Angular.',
+      'Led the technical migration of a large legacy web application onto a modern frontend architecture.',
       'Set up CI/CD pipelines so deployments stopped being a manual ritual.',
       'Mentored apprentices and students, and pushed for best practices that outlast any single project.',
     ],
@@ -39,9 +41,9 @@ const experience = [
     period: 'Aug 2018 - Sep 2021',
     points: [
       'Rotated across web development, network security, cloud engineering, and IT architecture.',
-      'Built a UI toolkit used for corporate and partner websites.',
-      'Extended a shared JavaScript library that ran inside the vehicle configurators for every Volkswagen brand.',
       'Built a monitoring tool that watched the performance of REST endpoints worldwide.',
+      'Extended a shared JavaScript library that ran inside the vehicle configurators for every Volkswagen brand.',
+      'Built a UI toolkit used for corporate and partner websites.',
     ],
   },
   {
@@ -49,8 +51,7 @@ const experience = [
     org: 'Funke Mediengruppe GmbH & Co. KGaA',
     period: 'Jan 2018 - Jun 2018',
     points: [
-      'Built and maintained a web application on top of an SAP backend for the logistics department.',
-      'Contributed to a migration project merging two separate SAP systems.',
+      'Built and ran a web application for the logistics department end to end, and helped merge two SAP systems into one.',
     ],
   },
   {
@@ -101,16 +102,29 @@ const awards = [
 ];
 
 const skills = [
-  'Web Security',
-  'Full-Stack Development',
-  'Cloud-Native Architecture',
-  'TypeScript',
-  'Angular',
-  'Node.js',
-  'REST APIs',
-  'CI/CD',
-  'Distributed Systems',
-  'Technical Leadership',
+  {
+    category: 'Architecture & Strategy',
+    items: [
+      'Technical Architecture',
+      'Distributed Systems',
+      'System Design',
+      'Engineering Standards',
+      'Technical Leadership',
+      'REST APIs',
+    ],
+  },
+  {
+    category: 'Languages',
+    items: ['TypeScript', 'Kotlin', 'C#', 'C++', 'Node.js'],
+  },
+  {
+    category: 'Systems & Reliability',
+    items: ['Linux', 'Virtualization / VMs', 'Kubernetes', 'CI/CD', 'Monitoring'],
+  },
+  {
+    category: 'Cloud & Security Foundations',
+    items: ['AWS', 'Azure', 'Terraform', 'Web Security', 'Network Security'],
+  },
 ];
 ---
 
@@ -144,15 +158,24 @@ const skills = [
     </div>
   </header>
 
-  <p class="mt-8 max-w-2xl text-muted-foreground">
-    I'm a software engineer based in Germany. I studied computer science with a focus on IT
-    security, and these days I lead engineering on an internal payment platform at E.ON. Most of my
-    work sits where security meets the load-bearing parts of a system, the code that has to be right
-    because it moves money or holds someone's data. I like infrastructure that is calm and
-    predictable, and I would rather delete complexity than find a clever way to live with it. When
-    I'm not doing that at work, I'm usually doing a smaller version of it at home, on a server that
-    exists partly so I have somewhere safe to break things.
-  </p>
+  <div class="mt-8 flex max-w-2xl flex-col gap-4 text-muted-foreground">
+    <p>
+      I'm a software engineer based in Germany, and a generalist by habit. I've worked in several
+      languages such as TypeScript (JavaScript), Kotlin & Java, C#, Python, and C++, on AWS and
+      Azure, and I like understanding a system all the way down, through Kubernetes and Linux to the
+      network underneath. Most of my work sits between architecture and production: deciding how a
+      system should be shaped, which technology is worth adopting and which is just new, and then
+      making sure the result behaves once it actually runs.
+    </p>
+    <p>
+      These days I lead engineering on a platform at E.ON that runs across several markets. The job
+      is mostly architecture, keeping the whole thing reliable and simple. I studied computer
+      science, in my Master's with a focus on IT security, which left me with the habit of asking
+      how a system works and how it might fail. I like systems that are calm and predictable, and I
+      would rather delete complexity than find a clever way to live with it. At home I run a
+      homelab, which exists mostly so I have somewhere to try new ideas and break things safely.
+    </p>
+  </div>
 
   <Separator class="my-10" />
 
@@ -182,9 +205,16 @@ const skills = [
 
   <section>
     <h2 class="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Skills</h2>
-    <div class="mt-6 flex flex-wrap gap-2">
-      {skills.map((skill) => (
-        <Badge>{skill}</Badge>
+    <div class="mt-6 flex flex-col gap-5">
+      {skills.map((group) => (
+        <div>
+          <h3 class="text-sm font-medium">{group.category}</h3>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <Badge>{skill}</Badge>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </section>

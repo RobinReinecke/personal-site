@@ -1,8 +1,8 @@
 export const SITE_TITLE = 'Robin Reinecke';
 export const JOB_TITLE =
-  'Senior Software Engineer | Full-Stack | Web Security | Cloud Architecture';
+  'Senior Software Engineer | Architecture | Technical Strategy | Security-Minded';
 export const SITE_DESCRIPTION =
-  'Senior Software Engineer specializing in web security, full-stack development, and cloud-native architecture. A website about me and my (work) life.';
+  'Senior software engineer working on software architecture, technical strategy, and how software actually behaves in production. A website about me and my (work) life.';
 
 /** Canonical production origin. Used to build absolute URLs for SEO and social tags. */
 export const SITE_URL = 'https://robinreinecke.de';
