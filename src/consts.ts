@@ -1,6 +1,5 @@
 export const SITE_TITLE = 'Robin Reinecke';
-export const JOB_TITLE =
-  'Senior Software Engineer | Architecture | Technical Strategy | Security-Minded';
+export const JOB_TITLE = 'Senior Software Engineer | Architecture | Technical Strategy | Security';
 export const SITE_DESCRIPTION =
   'Senior software engineer working on software architecture, technical strategy, and how software actually behaves in production. A website about me and my (work) life.';
 
