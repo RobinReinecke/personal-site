@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-labelledby="title description">
+  <title id="title">Old Grav site on Strato compared with the new Astro site on netcup</title>
+  <desc id="description">The start page of the old Grav site transferred 12.5 MB on the first load; the new Astro start page transfers 0.78 MB. Hosting at Strato cost 9.00 euros per month; netcup costs 2.69 euros per month.</desc>
+  <rect x="1" y="1" width="878" height="328" rx="18" fill="#f8fbfa" stroke="#d4e3de" stroke-width="2" />
+
+  <rect x="24" y="24" width="404" height="282" rx="14" fill="#ffffff" stroke="#9db8b0" stroke-width="2" />
+  <text x="46" y="58" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1">START PAGE, FIRST LOAD</text>
+  <text x="46" y="104" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="17">Grav on Strato</text>
+  <rect x="46" y="116" width="360" height="40" rx="8" fill="#b45309" />
+  <text x="392" y="142" text-anchor="end" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">12.5 MB</text>
+  <text x="46" y="208" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="17">Astro on netcup</text>
+  <rect x="46" y="220" width="22" height="40" rx="6" fill="#0f766e" />
+  <text x="80" y="246" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">0.78 MB</text>
+  <text x="46" y="288" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="14">16 times smaller</text>
+
+  <rect x="452" y="24" width="404" height="282" rx="14" fill="#ffffff" stroke="#9db8b0" stroke-width="2" />
+  <text x="474" y="58" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1">HOSTING PER MONTH</text>
+  <text x="474" y="104" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="17">Strato</text>
+  <rect x="474" y="116" width="360" height="40" rx="8" fill="#b45309" />
+  <text x="820" y="142" text-anchor="end" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">9.00 €</text>
+  <text x="474" y="208" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="17">netcup Webhosting 1000</text>
+  <rect x="474" y="220" width="108" height="40" rx="8" fill="#0f766e" />
+  <text x="594" y="246" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">2.69 €</text>
+  <text x="474" y="288" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="14">about 76 € less per year</text>
+</svg>
