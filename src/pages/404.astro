@@ -23,6 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </span>
       </p>
       <p class="hidden sm:block">Arrow keys / WASD to move</p>
+      <p class="sm:hidden">Swipe to move</p>
     </div>
 
     <div class="relative mt-3">
@@ -30,7 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         id="snake-canvas"
         width="420"
         height="420"
-        class="aspect-square w-full rounded-lg border border-border bg-card"
+        class="aspect-square w-full touch-none rounded-lg border border-border bg-card"
       ></canvas>
 
       <div
@@ -47,7 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         >
           Start
         </button>
-        <p class="text-xs text-muted-foreground">Press any arrow key to begin.</p>
+        <p class="hidden text-xs text-muted-foreground sm:block">Press any arrow key to begin.</p>
       </div>
     </div>
   </div>
@@ -184,20 +185,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       d: { x: 1, y: 0 },
     };
 
-    window.addEventListener('keydown', (e) => {
-      const move = keys[e.key];
-      if (!move) return;
-
-      // Start on the first directional key press.
-      if (!running) {
-        e.preventDefault();
-        start();
-      }
+    function steer(move: Point) {
+      // Start on the first directional input.
+      if (!running) start();
 
       // Ignore reversals into the snake's own neck.
       if (move.x === -dir.x && move.y === -dir.y) return;
       nextDir = move;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const move = keys[e.key];
+      if (!move) return;
+      // leave keys alone while typing in the terminal or command palette
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       e.preventDefault();
+      steer(move);
+    });
+
+    // Swipe controls for touch screens. The canvas has `touch-none`, so swiping on it
+    // steers the snake instead of scrolling the page.
+    const SWIPE_THRESHOLD = 24;
+    let touchStart: Point | null = null;
+
+    canvas.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      // Only steer a running game, so a swipe that ends in a crash doesn't instantly restart it.
+      if (!touchStart || !running) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - touchStart.x;
+      const dy = touch.clientY - touchStart.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_THRESHOLD) return;
+
+      steer(Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) });
+      // re-anchor so one continuous gesture can make several turns
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    });
+
+    canvas.addEventListener('touchend', () => {
+      touchStart = null;
     });
 
     reset();

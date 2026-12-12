@@ -42,18 +42,19 @@ const currentPath = Astro.url.pathname;
           <ellipse cx="78" cy="58" rx="7" ry="5.5" fill="#6b4226"></ellipse>
         </g>
       </svg>
-      <span class="flex">
+      <span class="flex whitespace-nowrap">
         {SITE_TITLE}
         <span class="text-brand transition-transform group-hover:scale-125">.</span>
       </span>
     </a>
-    <div class="flex items-center gap-6">
-      <ul class="flex gap-6 text-sm text-muted-foreground">
+    <div class="flex items-center gap-3 sm:gap-6">
+      <ul class="flex gap-4 text-sm text-muted-foreground sm:gap-6">
         {NAV_LINKS.map((link) => {
           const isActive =
             link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+          // the logo already links home, so drop "Home" on narrow screens to save space
           return (
-            <li>
+            <li class={link.href === '/' ? 'hidden sm:block' : undefined}>
               <a
                 href={link.href}
                 class={

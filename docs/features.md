@@ -20,6 +20,8 @@ you add to the site. Most live in [src/components/site/](../src/components/site/
   `BaseLayout`.
 - Opens with the header terminal button, the `/` key, or the `toggle-terminal` window event
   (dispatched by the header and the command palette).
+- Command names are matched case-insensitively and the input disables autocapitalize/autocorrect,
+  because phone keyboards capitalize the first letter. `cd` accepts a trailing slash (`cd blog/`).
 - **Maintenance:** commands live in the `runCommand` switch; the `pages` map controls `cd`
   navigation. **When you add a new page, add it to the `pages` map** so `cd <page>` works, and list
   it under `help`/`ls` if it should be discoverable.
@@ -36,6 +38,14 @@ you add to the site. Most live in [src/components/site/](../src/components/site/
 - [PostEnhancements.astro](../src/components/site/PostEnhancements.astro) — client script that adds
   hover copy-link anchors to headings and a "Copy" button to code blocks. It queries
   `article .prose`, so it depends on that structure in `BlogPostLayout`.
+
+## Home page and background
+
+- [TypingText.astro](../src/components/site/TypingText.astro) — the hero typewriter. It plays once
+  per browser session (tracked in `sessionStorage`) and is skipped for `prefers-reduced-motion`.
+- [NetworkBackground.astro](../src/components/site/NetworkBackground.astro) — the canvas dot
+  network. It only re-scatters dots when the viewport **width** changes, because mobile browsers
+  fire `resize` on scroll as the URL bar shows/hides. Mouse repel uses mouse pointers only.
 
 ## Easter eggs
 

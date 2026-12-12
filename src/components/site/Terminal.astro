@@ -38,8 +38,12 @@ import { JOB_TITLE, SITE_DESCRIPTION, SOCIAL_LINKS } from '../../consts';
       <input
         id="terminal-input"
         type="text"
+        aria-label="Terminal command"
         autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
         spellcheck="false"
+        enterkeyhint="go"
         class="flex-1 bg-transparent font-mono text-sm text-foreground outline-none"
       />
     </div>
@@ -173,7 +177,8 @@ import { JOB_TITLE, SITE_DESCRIPTION, SOCIAL_LINKS } from '../../consts';
       printRaw(`> ${trimmed}`, 'text-brand');
       if (!trimmed) return;
 
-      const [cmd, ...args] = trimmed.split(/\s+/);
+      const [rawCmd, ...args] = trimmed.split(/\s+/);
+      const cmd = rawCmd.toLowerCase();
 
       switch (cmd) {
         case 'help':
@@ -240,7 +245,9 @@ import { JOB_TITLE, SITE_DESCRIPTION, SOCIAL_LINKS } from '../../consts';
           }
           break;
         case 'cd': {
-          const target = args[0] ? pages[args[0]] : undefined;
+          // `ls` prints directories with a trailing slash, so accept `cd blog/` too
+          const page = args[0]?.toLowerCase().replace(/(.)\/+$/, '$1');
+          const target = page ? pages[page] : undefined;
           if (target) {
             print(`Navigating to ${target} ...`);
             setTimeout(() => {

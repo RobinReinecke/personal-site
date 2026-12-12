@@ -60,7 +60,7 @@
         : { node: 'rgba(15, 118, 110, 0.45)', line: 'rgba(15, 118, 110,' };
     }
 
-    function resize() {
+    function resize(reseed = true) {
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
@@ -69,6 +69,7 @@
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      if (!reseed) return;
       const count = Math.min(90, Math.max(24, Math.floor((width * height) / 16000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
@@ -157,8 +158,12 @@
     resize();
     loop();
 
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', (e) => {
+    // Mobile browsers fire resize while scrolling as the URL bar shows/hides. Only scatter new
+    // dots when the width changes; a height-only change keeps the existing ones in place.
+    window.addEventListener('resize', () => resize(window.innerWidth !== width));
+    // Mouse only: touch has no hover, and a tap would otherwise leave a permanent repel hole.
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
       mouseX = e.clientX;
       mouseY = e.clientY;
     });
@@ -186,7 +191,7 @@
     // ...and reassemble once the joke is over.
     window.addEventListener('fake-restore', () => {
       destructing = false;
-      resize();
+      resize(true);
       canvas.style.opacity = isDark() ? '0.5' : '0.4';
     });
     document.addEventListener('visibilitychange', () => {

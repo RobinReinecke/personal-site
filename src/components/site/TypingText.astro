@@ -20,11 +20,20 @@ const { text, class: className, speed = 28, startDelay = 300 } = Astro.props;
     const delay = Number(el.dataset.delay ?? 300);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // only animate once per browser session; afterwards the text is just there
+    const storageKey = `typed:${text}`;
+    try {
+      if (sessionStorage.getItem(storageKey)) return;
+      sessionStorage.setItem(storageKey, '1');
+    } catch {
+      /* storage blocked — just animate every time */
+    }
+
+    if (reducedMotion) return;
+
     // lock in the height of the fully rendered text before clearing it, so
     // typing in the shorter intermediate strings never shifts the layout
     el.style.minHeight = `${el.offsetHeight}px`;
-
-    if (reducedMotion) return;
 
     el.textContent = '';
     el.classList.add('typewriter-cursor');
@@ -37,6 +46,7 @@ const { text, class: className, speed = 28, startDelay = 300 } = Astro.props;
         setTimeout(tick, speed);
       } else {
         el.classList.remove('typewriter-cursor');
+        el.style.minHeight = '';
       }
     }
     setTimeout(tick, delay);

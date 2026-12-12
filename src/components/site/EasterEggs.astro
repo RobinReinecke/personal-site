@@ -62,6 +62,8 @@
   let buffer = '';
   window.addEventListener('keydown', (e) => {
     if (e.key.length !== 1) return;
+    // typing into the terminal or palette shouldn't count (the terminal has its own `otter`)
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
     buffer = (buffer + e.key).slice(-5).toLowerCase();
     if (buffer === 'otter') {
       buffer = '';
