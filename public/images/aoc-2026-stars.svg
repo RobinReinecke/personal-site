@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 880 300" role="img" aria-labelledby="title description">
+  <title id="title">My Advent of Code 2026 stars, day by day</title>
+  <desc id="description">Twelve days with two parts each. Every part from day 1 to day 8, plus day 11 and part 1 of days 9, 10 and 12, was solved on my own. Part 2 of days 9 and 10 was solved after checking my idea with an AI first. Day 12 had no second puzzle.</desc>
+  <defs>
+    <polygon id="star" points="0,-18 4.41,-6.07 17.12,-5.56 7.13,2.32 10.58,14.56 0,7.5 -10.58,14.56 -7.13,2.32 -17.12,-5.56 -4.41,-6.07" />
+  </defs>
+  <rect x="1" y="1" width="878" height="298" rx="18" fill="#f8fbfa" stroke="#d4e3de" stroke-width="2" />
+  <text x="40" y="50" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1">DAY</text>
+  <text x="40" y="117" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="16">Part 1</text>
+  <text x="40" y="177" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="16">Part 2</text>
+  <text x="140" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">1</text>
+  <use xlink:href="#star" href="#star" x="140" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="140" y="172" fill="#d4a017" />
+  <text x="202" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">2</text>
+  <use xlink:href="#star" href="#star" x="202" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="202" y="172" fill="#d4a017" />
+  <text x="264" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">3</text>
+  <use xlink:href="#star" href="#star" x="264" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="264" y="172" fill="#d4a017" />
+  <text x="326" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">4</text>
+  <use xlink:href="#star" href="#star" x="326" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="326" y="172" fill="#d4a017" />
+  <text x="388" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">5</text>
+  <use xlink:href="#star" href="#star" x="388" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="388" y="172" fill="#d4a017" />
+  <text x="450" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">6</text>
+  <use xlink:href="#star" href="#star" x="450" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="450" y="172" fill="#d4a017" />
+  <text x="512" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">7</text>
+  <use xlink:href="#star" href="#star" x="512" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="512" y="172" fill="#d4a017" />
+  <text x="574" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">8</text>
+  <use xlink:href="#star" href="#star" x="574" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="574" y="172" fill="#d4a017" />
+  <text x="636" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">9</text>
+  <use xlink:href="#star" href="#star" x="636" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="636" y="172" fill="#0f766e" />
+  <text x="698" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">10</text>
+  <use xlink:href="#star" href="#star" x="698" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="698" y="172" fill="#0f766e" />
+  <text x="760" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">11</text>
+  <use xlink:href="#star" href="#star" x="760" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="760" y="172" fill="#d4a017" />
+  <text x="822" y="50" text-anchor="middle" fill="#49645d" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">12</text>
+  <use xlink:href="#star" href="#star" x="822" y="112" fill="#d4a017" />
+  <use xlink:href="#star" href="#star" x="822" y="172" fill="none" stroke="#9db8b0" stroke-width="2" stroke-dasharray="4 3" />
+  <line x1="40" y1="212" x2="840" y2="212" stroke="#d4e3de" stroke-width="2" />
+  <use xlink:href="#star" href="#star" x="60" y="250" fill="#d4a017" />
+  <text x="86" y="256" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="15">My own idea, my own code</text>
+  <use xlink:href="#star" href="#star" x="330" y="250" fill="#0f766e" />
+  <text x="356" y="256" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="15">Idea checked with an AI first, code by me</text>
+  <use xlink:href="#star" href="#star" x="690" y="250" fill="none" stroke="#9db8b0" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="716" y="256" fill="#173d36" font-family="Arial, Helvetica, sans-serif" font-size="15">No puzzle?!</text>
+</svg>
